@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+  font-family: 'Segoe UI', sans-serif;
+  overflow:hidden;
+  text-align:center;
+}
+
+#startBtn, #blowBtn{
+  padding:14px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:18px;
+  background:#ff4b6e;
+  color:white;
+  cursor:pointer;
+}
+
+.cake-layer{
+  width:160px;
+  height:40px;
+  background:#ff9ec4;
+  border-radius:10px;
+  margin:6px auto;
+  animation:fall 1s ease forwards;
+}
+
+@keyframes fall{
+  from{ transform:translateY(-600px);}
+  to{ transform:translateY(0);}
+}
+
+.cream{
+  width:170px;
+  height:15px;
+  background:white;
+  border-radius:10px;
+  margin:auto;
+}
+
+.candle{
+  width:12px;
+  height:50px;
+  background:#ffd54f;
+  margin:auto;
+  border-radius:5px;
+  position:relative;
+}
+
+.flame{
+  width:14px;
+  height:14px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-12px;
+  left:-1px;
+  animation:flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.3);}
+}
+
+.typing{
+  font-size:28px;
+  font-weight:bold;
+  color:#ff2d55;
+}
+
+.message{
+  max-width:550px;
+  margin-top:20px;
+  line-height:1.6;
+  font-size:18px;
+}
+
+.heart{
+  position:absolute;
+  color:#ff4b6e;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{ transform:translateY(100vh);}
+  to{ transform:translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="main">
+  <button id="startBtn" onclick="start()">Start 🎁</button>
+</div>
+
+<script>
+
+function start(){
+  document.getElementById("main").innerHTML = `
+    <div class="typing" id="name"></div>
+    <div id="cake"></div>
+  `;
+  
+  typeName("Hisha Zarin 💗", "name", 80, buildCake);
+}
+
+function typeName(text,id,speed,callback){
+  let i=0;
+  let el=document.getElementById(id);
+  function typing(){
+    if(i<text.length){
+      el.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,speed);
+    }else{
+      callback();
+    }
+  }
+  typing();
+}
+
+function buildCake(){
+  let cake = document.getElementById("cake");
+
+  let layers = 3;
+  let i=0;
+
+  function addLayer(){
+    if(i<layers){
+      let cream = document.createElement("div");
+      cream.className="cream";
+      cake.appendChild(cream);
+
+      let layer = document.createElement("div");
+      layer.className="cake-layer";
+      cake.appendChild(layer);
+
+      i++;
+      setTimeout(addLayer,900);
+    }else{
+      addCandle();
+    }
+  }
+
+  addLayer();
+}
+
+function addCandle(){
+  let cake=document.getElementById("cake");
+
+  let candle=document.createElement("div");
+  candle.className="candle";
+
+  let flame=document.createElement("div");
+  flame.className="flame";
+
+  candle.appendChild(flame);
+  cake.appendChild(candle);
+
+  let btn=document.createElement("button");
+  btn.id="blowBtn";
+  btn.innerText="Blow Candle 🎂";
+  btn.onclick=showMessage;
+
+  document.getElementById("main").appendChild(btn);
+}
+
+function showMessage(){
+  document.getElementById("main").innerHTML=`
+  <h2>Happy Birthday Baby ❤️🫂🍰</h2>
+  <div class="message">
+  Happy Birthday to the girl who quietly became one of the most beautiful parts of my life 💗<br><br>
+
+  Innale vare njmml strangers pole ayirunnu… pinne slowly chats… care… wait cheyyal… ippo nee illathe oru day complete aakunnilla enn thonnunna stage vare ethiyille 🙂<br><br>
+
+  16 ayenn parayumbo ellarum “sweet sixteen” enn parayum… pakshe enikk nee just sweet alla — nee calm aanu, strong aanu, and heart full of kindness ulloru aal aanu ✨<br><br>
+
+  Future il enthu nadannalum, one thing njn sure ayitt parayam — nee life il evideyengilum ethumbo, ninte happiness kand proud ayittu nikkunna oraalill njn undayirikkum ❤️<br><br>
+
+  Stay the same beautiful soul you are… and once again, happy birthday, my favourite person 🌙💗
+  </div>
+  `;
+
+  createHearts();
+}
+
+function createHearts(){
+  for(let i=0;i<15;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+  }
+}
+
+</script>
+
+</body>
+</html>
